@@ -56,20 +56,74 @@ function render({ mode: m, explanation: e }) {
   $("result").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-$("listenBtn").onclick = async () => {
+// Voice out: Bulbul audio when the server returns it, browser voice in demo.
+// Playback state is always visible (aria-live) so users — and automated
+// tests in browsers with no audio output — can see it started/finished.
+let playingAudio = null, speaking = false;
+const listenBtn = $("listenBtn"), listenState = $("listenState");
+
+function setListenUI(state, message) {
+  speaking = state === "playing";
+  listenBtn.textContent = speaking ? "⏹ Stop listening" : "🔊 Listen to the explanation";
+  listenBtn.setAttribute("aria-pressed", String(speaking));
+  listenState.textContent = message;
+}
+
+function stopPlayback(message = "Stopped.") {
+  if (playingAudio) { playingAudio.pause(); playingAudio = null; }
+  if (window.speechSynthesis?.cancel) speechSynthesis.cancel();
+  setListenUI("idle", message);
+}
+
+function audioFailed() {
+  playingAudio = null;
+  setListenUI("idle",
+    "Audio could not play in this browser. You can read the explanation above.");
+}
+
+async function playAudio(base64) {
+  const audio = new Audio("data:audio/wav;base64," + base64);
+  playingAudio = audio;
+  audio.onended = () => { playingAudio = null; setListenUI("idle", "Finished playing."); };
+  audio.onerror = audioFailed;
+  setListenUI("playing", "Playing the explanation…");
+  try { await audio.play(); } catch { audioFailed(); }
+}
+
+function speakWithBrowser(text) {
+  if (!window.speechSynthesis?.speak || !window.SpeechSynthesisUtterance) {
+    audioFailed();
+    return;
+  }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = language;
+  u.onstart = () => setListenUI("playing", "Playing the explanation…");
+  u.onend = () => setListenUI("idle", "Finished playing.");
+  u.onerror = (e) => {
+    if (e.error === "canceled" || e.error === "interrupted") return; // user pressed Stop
+    audioFailed();
+  };
+  // Show the state immediately: some browsers never fire onstart when they
+  // have no voices/output, which previously looked like a silent failure.
+  setListenUI("playing", "Playing the explanation…");
+  try { speechSynthesis.speak(u); } catch { audioFailed(); }
+}
+
+listenBtn.onclick = async () => {
   if (!lastExplanation) return;
+  if (speaking) { stopPlayback(); return; }
+  stopPlayback(""); // clear any previous playback before starting new
   const text = lastExplanation.spokenSummary;
+  setListenUI("playing", "Preparing audio…");
   try {
     const res = await fetch("/api/speak", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text, language }),
     });
     const data = await res.json();
-    if (data.audio) { new Audio("data:audio/wav;base64," + data.audio).play(); return; }
+    if (data.audio) { await playAudio(data.audio); return; }
   } catch { /* fall through to browser voice */ }
-  // Demo fallback: browser voice, clearly not Bulbul.
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = language; speechSynthesis.speak(u);
+  speakWithBrowser(text); // Demo fallback: browser voice, clearly not Bulbul.
 };
 
 // Voice in: record with the browser mic, transcribe via Saaras on the server.

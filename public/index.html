@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nyaya Vaani — your court notice, in your language</title>
 <meta name="description" content="Voice-first court-case explainer in 11 Indian languages, built with Sarvam AI. Explanation only, not legal advice.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖</text></svg>">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -49,7 +50,8 @@
     <h2 id="step3"><span class="step">3</span> What this means</h2>
     <p id="demoNote" class="demo-note" hidden>Demo mode — this is a sample explanation. Add a Sarvam API key to explain any real notice.</p>
     <div id="cards"></div>
-    <button id="listenBtn" class="primary big full">🔊 Listen to the explanation</button>
+    <button id="listenBtn" class="primary big full" aria-describedby="listenState">🔊 Listen to the explanation</button>
+    <p id="listenState" class="state" role="status" aria-live="polite"></p>
     <p class="disclaimer">Explanation only, not legal advice. For advice, please speak to your advocate or the District Legal Services Authority (free legal aid).</p>
   </section>
 

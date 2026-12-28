@@ -23,7 +23,7 @@ working slice; it is not the final scope.
 | Product | Where | What it does |
 |---|---|---|
 | Saaras (`saaras:v3`) | `server/sarvam.js` → `transcribeWithSaaras`, `POST /speech-to-text` | Voice in: litigant speaks, gets a transcript |
-| Sarvam 105B (`sarvam-105b`) | `server/sarvam.js` → `explainWithSarvam`, `POST /v1/chat/completions` | Plain-language structured explanation |
+| Sarvam 105B Conversations (`sarvam-105b-conversations`) | `server/sarvam.js` → `explainWithSarvam`, `POST /v2/chat/completions` | Plain-language structured explanation (live-verified Dec 28, 2026) |
 | Mayura (`mayura:v1`) | `server/sarvam.js` → `translateWithMayura`, `POST /translate` | Confirmation line in the chosen language |
 | Bulbul (`bulbul:v3`) | `server/sarvam.js` → `speakWithBulbul`, `POST /text-to-speech` | Voice out: explanation spoken aloud |
 

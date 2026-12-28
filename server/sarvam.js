@@ -15,12 +15,16 @@ async function postJson(path, body, headers = {}) {
 }
 
 // Sarvam 105B chat: plain-language explanation as structured JSON.
+// Live-verified Dec 28, 2026: V2 endpoint; the flagship sarvam-105b spends
+// its token budget on reasoning (null content at max_tokens 700), so the
+// reasoning-off conversations variant is used for fast structured output.
 export async function explainWithSarvam(text, languageName) {
   const data = await postJson(
-    "/v1/chat/completions",
+    "/v2/chat/completions",
     {
-      model: "sarvam-105b",
+      model: "sarvam-105b-conversations",
       temperature: 0.2,
+      max_tokens: 1200,
       messages: [
         {
           role: "system",
@@ -33,7 +37,7 @@ export async function explainWithSarvam(text, languageName) {
         { role: "user", content: text.slice(0, 6000) },
       ],
     },
-    { Authorization: `Bearer ${key()}` },
+    { "api-subscription-key": key() },
   );
   const raw = data.choices?.[0]?.message?.content ?? "";
   return JSON.parse(raw.replace(/^```(?:json)?|```$/g, "").trim());
