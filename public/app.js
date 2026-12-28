@@ -81,12 +81,12 @@ function audioFailed() {
     "Audio could not play in this browser. You can read the explanation above.");
 }
 
-async function playAudio(base64) {
-  const audio = new Audio("data:audio/wav;base64," + base64);
+async function playAudio(src, playingMessage) {
+  const audio = new Audio(src);
   playingAudio = audio;
   audio.onended = () => { playingAudio = null; setListenUI("idle", "Finished playing."); };
   audio.onerror = audioFailed;
-  setListenUI("playing", "Playing the explanation…");
+  setListenUI("playing", playingMessage);
   try { await audio.play(); } catch { audioFailed(); }
 }
 
@@ -121,9 +121,17 @@ listenBtn.onclick = async () => {
       body: JSON.stringify({ text, language }),
     });
     const data = await res.json();
-    if (data.audio) { await playAudio(data.audio); return; }
+    if (data.audio && data.demoSample) { // demo: pre-recorded Bulbul sample, labelled honestly
+      await playAudio("data:audio/mpeg;base64," + data.audio,
+        "Playing demo sample voice (Telugu). Live mode speaks your explanation in your language.");
+      return;
+    }
+    if (data.audio) { // live Bulbul voice of this exact explanation
+      await playAudio("data:audio/wav;base64," + data.audio, "Playing the explanation…");
+      return;
+    }
   } catch { /* fall through to browser voice */ }
-  speakWithBrowser(text); // Demo fallback: browser voice, clearly not Bulbul.
+  speakWithBrowser(text); // Last fallback only: browser voice, clearly not Bulbul.
 };
 
 // Voice in: record with the browser mic, transcribe via Saaras on the server.

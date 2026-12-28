@@ -31,7 +31,7 @@ working slice; it is not the final scope.
 Requires Node.js 18+. No dependencies to install.
 
 ```bash
-# Demo mode (no key): sample explanation in all 11 languages, browser voice fallback
+# Demo mode (no key): sample explanation in all 11 languages, demo sample voice
 npm start
 # open http://localhost:4173
 
@@ -40,8 +40,8 @@ SARVAM_API_KEY=<your key> npm start
 ```
 
 Without `SARVAM_API_KEY` the app runs in a clearly-labelled demo mode: the
-sample-notice path works end-to-end in every language, and voice uses the
-browser's speech synthesis. With the key, the same flows call Saaras, Sarvam
+sample-notice path works end-to-end in every language, and Listen plays a
+pre-recorded Bulbul Telugu sample voice, labelled as a demo sample. With the key, the same flows call Saaras, Sarvam
 105B, Mayura and Bulbul for real.
 
 ## Structure

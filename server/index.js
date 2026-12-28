@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { hasKey, explainWithSarvam, speakWithBulbul, transcribeWithSaaras, translateWithMayura } from "./sarvam.js";
-import { LANGUAGES, SAMPLE_NOTICE, DEMO_EXPLANATIONS } from "./demo.js";
+import { LANGUAGES, SAMPLE_NOTICE, DEMO_EXPLANATIONS, DEMO_VOICE_MP3_B64 } from "./demo.js";
 
 const PUBLIC = join(fileURLToPath(new URL(".", import.meta.url)), "..", "public");
 const PORT = process.env.PORT || 4173;
@@ -42,7 +42,10 @@ async function explain(req, res) {
 
 async function speak(req, res) {
   const { text = "", language = "te-IN" } = JSON.parse((await readBody(req)).toString() || "{}");
-  if (!hasKey()) return send(res, 200, { mode: "demo", audio: null });
+  // Demo mode: real pre-recorded Bulbul Telugu sample (base64 MP3 in demo.js),
+  // clearly labelled as a sample by the client — browser speechSynthesis is
+  // absent/voiceless in many browsers, so it cannot be the demo voice.
+  if (!hasKey()) return send(res, 200, { mode: "demo", audio: DEMO_VOICE_MP3_B64, audioFormat: "mp3", demoSample: true });
   try {
     send(res, 200, { mode: "sarvam", audio: await speakWithBulbul(text, langOf(language).code) });
   } catch { send(res, 502, { error: "Voice could not be generated right now." }); }
