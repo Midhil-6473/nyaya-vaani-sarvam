@@ -6,13 +6,50 @@ Most litigants receive orders and notices in English legal language they cannot
 understand. They miss hearing dates, bring wrong documents, and depend on
 intermediaries just to know what happened in their own case.
 
-## What we are building
-A voice-first court case explainer in Indian languages, built with Sarvam AI:
-- Upload a court order/notice or enter case details
-- Get a simple explanation in your language, spoken aloud
-- Know clearly: what happened, your next hearing date, and what to bring
-- Ask follow-up questions by voice in your language
+## What it does
+A voice-first court-case explainer in Indian languages, built with Sarvam AI:
+- Speak, or paste a court order/notice (a sample notice is built in for judges)
+- Get a simple explanation in your language: what happened, what it means,
+  your next step/date, and documents to bring — read aloud
+- **Explanation only, not legal advice** (shown on screen)
 
-Status: Day 1 — problem statement and plan. Build days: Dec 27 and Dec 29, 2026.
-Built for the Sarvam Year-End Hackathon (Dec 25-30, 2026).
+**Languages:** all 11 Bulbul languages — Hindi, Bengali, Tamil, Telugu, Kannada,
+Malayalam, Marathi, Gujarati, Punjabi, Odia and English. Telugu is the first
+working slice; it is not the final scope.
+
+**Track:** Open Initiative. Built for the Sarvam Year-End Hackathon (Dec 25–30, 2026).
+
+## Sarvam products used (genuinely, in code)
+| Product | Where | What it does |
+|---|---|---|
+| Saaras (`saaras:v3`) | `server/sarvam.js` → `transcribeWithSaaras`, `POST /speech-to-text` | Voice in: litigant speaks, gets a transcript |
+| Sarvam 105B (`sarvam-105b`) | `server/sarvam.js` → `explainWithSarvam`, `POST /v1/chat/completions` | Plain-language structured explanation |
+| Mayura (`mayura:v1`) | `server/sarvam.js` → `translateWithMayura`, `POST /translate` | Confirmation line in the chosen language |
+| Bulbul (`bulbul:v3`) | `server/sarvam.js` → `speakWithBulbul`, `POST /text-to-speech` | Voice out: explanation spoken aloud |
+
+## Run it
+Requires Node.js 18+. No dependencies to install.
+
+```bash
+# Demo mode (no key): sample explanation in all 11 languages, browser voice fallback
+npm start
+# open http://localhost:4173
+
+# Live Sarvam mode: key only from the environment, never in code or chat
+SARVAM_API_KEY=<your key> npm start
+```
+
+Without `SARVAM_API_KEY` the app runs in a clearly-labelled demo mode: the
+sample-notice path works end-to-end in every language, and voice uses the
+browser's speech synthesis. With the key, the same flows call Saaras, Sarvam
+105B, Mayura and Bulbul for real.
+
+## Structure
+```
+server/index.js   HTTP server + API routes (/api/status, /api/explain, /api/speak, /api/transcribe)
+server/sarvam.js  Sarvam API calls (key from SARVAM_API_KEY env only)
+server/demo.js    Languages, sample court notice, demo explanations (11 languages)
+public/           Mobile-first accessible UI (light/dark, large text, voice states)
+```
+
 License: MIT

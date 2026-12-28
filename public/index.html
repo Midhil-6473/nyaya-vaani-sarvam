@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyaya Vaani — your court notice, in your language</title>
+<meta name="description" content="Voice-first court-case explainer in 11 Indian languages, built with Sarvam AI. Explanation only, not legal advice.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark" aria-hidden="true">⚖</span>
+    <div><strong>Nyaya Vaani</strong><small>న్యాయ వాణి · न्याय वाणी</small></div>
+  </div>
+  <div class="top-actions">
+    <span id="modeBadge" class="badge" role="status">Checking…</span>
+    <button id="themeToggle" class="ghost" aria-label="Switch light or dark theme">◐ Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker">5.9 crore cases are pending in India. Most notices arrive in English legal language.</p>
+    <h1>Your court notice,<br><em>in your language.</em></h1>
+    <p class="lede">Speak, or paste your court notice or order. Nyaya Vaani explains it in simple words — and reads it aloud.</p>
+    <p class="disclaimer">⚠ Explanation only, not legal advice.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="step1">
+    <h2 id="step1"><span class="step">1</span> Choose your language</h2>
+    <div id="languages" class="lang-grid" role="radiogroup" aria-label="Language"></div>
+    <p class="note">All 11 Bulbul languages. Telugu is the first working slice; every language here is in the final scope.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="step2">
+    <h2 id="step2"><span class="step">2</span> Speak, or paste your notice</h2>
+    <div class="actions">
+      <button id="micBtn" class="primary big">🎙 Speak</button>
+      <button id="sampleBtn" class="secondary big">Try a sample court notice</button>
+    </div>
+    <p id="micState" class="state" role="status" aria-live="polite"></p>
+    <label for="noticeText">Court notice / order text</label>
+    <textarea id="noticeText" rows="6" placeholder="Paste the text of your court notice or order here…"></textarea>
+    <button id="explainBtn" class="primary big full">Explain in simple words →</button>
+    <p id="errorBox" class="error" role="alert" hidden></p>
+  </section>
+
+  <section id="result" class="panel result" aria-labelledby="step3" hidden>
+    <h2 id="step3"><span class="step">3</span> What this means</h2>
+    <p id="demoNote" class="demo-note" hidden>Demo mode — this is a sample explanation. Add a Sarvam API key to explain any real notice.</p>
+    <div id="cards"></div>
+    <button id="listenBtn" class="primary big full">🔊 Listen to the explanation</button>
+    <p class="disclaimer">Explanation only, not legal advice. For advice, please speak to your advocate or the District Legal Services Authority (free legal aid).</p>
+  </section>
+
+  <footer>
+    <p>Built with Sarvam AI — Saaras (speech in) · Sarvam 105B (explanation) · Mayura (translation) · Bulbul (voice out).</p>
+    <p>Sarvam Year-End Hackathon · Open Initiative track</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

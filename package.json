@@ -1,0 +1,1 @@
+{"description":"Voice-first court-case explainer in Indian languages, built with Sarvam AI","engines":{"node":">=18"},"name":"nyaya-vaani","private":true,"scripts":{"start":"node server/index.js"},"type":"module","version":"0.1.0"}
