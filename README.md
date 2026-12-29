@@ -15,7 +15,9 @@ A voice-first court-case explainer in Indian languages, built with Sarvam AI:
 
 **Languages:** all 11 Bulbul languages — Hindi, Bengali, Tamil, Telugu, Kannada,
 Malayalam, Marathi, Gujarati, Punjabi, Odia and English. Telugu is the first
-working slice; it is not the final scope.
+working slice; it is not the final scope. The page opens in English;
+selecting a language changes the **entire page** — headings, buttons,
+labels and messages — into that language, not just the explanation.
 
 **Track:** Open Initiative. Built for the Sarvam Year-End Hackathon (Dec 25–30, 2026).
 
@@ -28,7 +30,11 @@ working slice; it is not the final scope.
 | Bulbul (`bulbul:v3`) | `server/sarvam.js` → `speakWithBulbul`, `POST /text-to-speech` | Voice out: explanation spoken aloud |
 
 ## Run it
-Requires Node.js 18+. No dependencies to install.
+React + Node. Requires Node.js 18+.
+
+```bash
+npm install
+```
 
 ```bash
 # Demo mode (no key): sample explanation in all 11 languages, demo sample voice
@@ -36,8 +42,10 @@ npm start
 # open http://localhost:4173
 
 # Live Sarvam mode: key only from the environment, never in code or chat
-SARVAM_API_KEY=<your key> npm start
+SARVAM_API_KEY=your_key_here npm start
 ```
+
+`npm start` builds the React app (`src/main.jsx` to `public/app.js` via esbuild) then starts the Node server. On Render: build command `npm install`, start command `npm start`, set `SARVAM_API_KEY` in environment settings.
 
 Without `SARVAM_API_KEY` the app runs in a clearly-labelled demo mode: the
 sample-notice path works end-to-end in every language, and Listen plays a
@@ -49,7 +57,9 @@ pre-recorded Bulbul Telugu sample voice, labelled as a demo sample. With the key
 server/index.js   HTTP server + API routes (/api/status, /api/explain, /api/speak, /api/transcribe)
 server/sarvam.js  Sarvam API calls (key from SARVAM_API_KEY env only)
 server/demo.js    Languages, sample court notice, demo explanations (11 languages)
-public/           Mobile-first accessible UI (light/dark, large text, voice states)
+src/main.jsx      React conversation UI (voice dock sphere, guided thread)
+src/i18n.js       Full-page UI strings, 11 languages (English default)
+public/           Built app.js (esbuild) + index.html + styles.css
 ```
 
 License: MIT
